@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book your seats at Babylon Cinema: choose a film and a time, pick your seats and get your ticket.">
+  <title>Babylon Cinema | Book Tickets</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Babylon Cinema logo: the Ishtar Gate with a film reel in its arch" width="48" height="48">
+        Babylon Cinema
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coming-soon.html">Coming Soon</a></li>
+          <li><a href="booking.html" aria-current="page">Book Tickets</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Banner at the top of the page -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Book Your Tickets</h1>
+        <p>Choose a film and a time, pick your seats, then write your name. Every ticket is $7.50.</p>
+      </div>
+    </section>
+
+    <div class="film-strip" aria-hidden="true"></div>
+
+    <section class="section">
+      <div class="container">
+
+        <form id="booking-form" class="booking-layout" novalidate>
+
+          <!-- Left side: film, time and seats -->
+          <div class="panel">
+            <h2>1. Choose a film and time</h2>
+            <!-- The poster changes when you pick a different film (see booking.js) -->
+            <div class="film-choice">
+              <img id="film-poster" src="images/posters/reaping.jpg" alt="Film poster for The Hunger Games: Sunrise on the Reaping (Hall 1)" width="258" height="387">
+              <div class="film-choice-fields">
+                <div class="form-group">
+                  <label for="film">Film</label>
+                  <select id="film" name="film">
+                    <option value="reaping">The Hunger Games: Sunrise on the Reaping (Hall 1)</option>
+                    <option value="zero-ad">Zero A.D. (Hall 2)</option>
+                    <option value="violent-night">Violent Night 2 (Hall 3)</option>
+                    <option value="hexed">Hexed (Hall 4)</option>
+                    <option value="a-few-good-men">A Few Good Men (Iconic Re-Release)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="showtime">Showtime</label>
+                  <select id="showtime" name="showtime">
+                    <option>11:00 AM</option>
+                    <option>2:00 PM</option>
+                    <option>5:00 PM</option>
+                    <option>8:00 PM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <h2>2. Pick your seats</h2>
+            <p class="screen">Screen</p>
+            <!-- js/booking.js creates the seat buttons inside this box -->
+            <div id="seat-map" class="seat-map" role="group" aria-label="Seats"></div>
+            <ul class="legend">
+              <li><span class="seat"></span> Free</li>
+              <li><span class="seat selected"></span> Your choice</li>
+              <li><span class="seat taken"></span> Taken</li>
+            </ul>
+          </div>
+
+          <!-- Right side: name, summary and confirm button -->
+          <div class="panel">
+            <h2>3. Your details</h2>
+            <div class="form-group">
+              <label for="customer-name">Your name</label>
+              <input type="text" id="customer-name" name="customer-name" autocomplete="name" required>
+            </div>
+
+            <dl class="summary">
+              <dt>Film</dt>
+              <dd id="summary-film"></dd>
+              <dt>Time</dt>
+              <dd id="summary-time"></dd>
+              <dt>Seats</dt>
+              <dd id="summary-seats"></dd>
+              <dt>Total</dt>
+              <dd id="summary-total" class="total"></dd>
+            </dl>
+
+            <p id="booking-message" class="form-message error" role="alert"></p>
+            <button type="submit" class="btn btn-primary">Confirm booking</button>
+          </div>
+
+        </form>
+
+        <!-- The ticket stays hidden until a booking is made.
+             It has two parts, like a real cinema ticket: the main part and a tear-off stub. -->
+        <section id="ticket" class="ticket" hidden>
+          <div class="ticket-main">
+            <p class="ticket-brand">Babylon Cinema &middot; Admit <span id="ticket-count"></span></p>
+            <h2>Your ticket</h2>
+            <dl class="summary">
+              <dt>Name</dt>
+              <dd id="ticket-name"></dd>
+              <dt>Film</dt>
+              <dd id="ticket-film"></dd>
+              <dt>Time</dt>
+              <dd id="ticket-time"></dd>
+              <dt>Seats</dt>
+              <dd id="ticket-seats"></dd>
+              <dt>Total</dt>
+              <dd id="ticket-total" class="total"></dd>
+            </dl>
+          </div>
+          <div class="ticket-stub">
+            <p>Booking code</p>
+            <p id="ticket-code" class="ticket-code"></p>
+            <p class="ticket-note">Show this code at the box office 15 minutes before the film starts, and pay there.</p>
+          </div>
+        </section>
+
+        <button id="clear-bookings" class="text-button" type="button">Clear all saved bookings (for testing)</button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div class="film-strip" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>Babylon Cinema</h2>
+        <p>Four halls of the newest films in Hilla, Babil. One price for every seat: $7.50.</p>
+      </section>
+      <section>
+        <h2>Visit us</h2>
+        <address>
+          40th Street, Hilla<br>
+          Babil, Iraq<br>
+          <a href="tel:+9647811121490">07811121490</a><br>
+          <a href="mailto:info@babyloncinema.iq">info@babyloncinema.iq</a>
+        </address>
+        <p>Open every day, 10:00 AM to 11:00 PM</p>
+      </section>
+      <section>
+        <h2>Follow us</h2>
+        <ul class="social-links">
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="footer-bottom">&copy; 2026 Babylon Cinema. A student project for the Web Page Design course. Photos from Unsplash. Film posters belong to their film studios.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

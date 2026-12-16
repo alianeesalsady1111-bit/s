@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Babylon Cinema on 40th Street, Hilla, Babil: four halls showing the newest films. Every ticket $7.50. Book your seats online.">
+  <title>Babylon Cinema | Home</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Babylon Cinema logo: the Ishtar Gate with a film reel in its arch" width="48" height="48">
+        Babylon Cinema
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="coming-soon.html">Coming Soon</a></li>
+          <li><a href="booking.html">Book Tickets</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero: the big banner at the top, with a light-bulb sign -->
+    <section class="hero">
+      <div class="container">
+        <div class="marquee">
+          <div class="marquee-inner">
+            <p class="hero-tagline">40th Street &middot; Hilla</p>
+            <h1>Welcome to Babylon Cinema</h1>
+          </div>
+        </div>
+        <p class="hero-text">The newest films and iconic classics on four big screens, with red velvet seats and fresh popcorn, close to the ancient city of Babylon. Every ticket is just $7.50.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="booking.html">Book Tickets</a>
+          <a class="btn btn-outline" href="#now-showing">See What's On</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- A strip of film, just for decoration -->
+    <div class="film-strip" aria-hidden="true"></div>
+
+    <!-- Now showing: one film in each hall -->
+    <section id="now-showing" class="section">
+      <div class="container">
+        <h2 class="section-title">Now Showing</h2>
+        <p class="section-intro">Newest releases and special classic screenings. Showtimes every day at 11:00 AM, 2:00 PM, 5:00 PM and 8:00 PM.</p>
+
+        <div class="film-grid">
+          <article class="film-card">
+            <div class="poster">
+              <img src="images/posters/reaping.jpg" alt="Film poster for The Hunger Games: Sunrise on the Reaping" width="258" height="387">
+              <span class="hall-badge">Hall 1</span>
+            </div>
+            <div class="film-info">
+              <h3>The Hunger Games: Sunrise on the Reaping</h3>
+              <p class="film-meta">2026 &middot; Dystopian adventure &middot; 2h 38m</p>
+              <p>Sixteen-year-old Haymitch Abernathy from District 12 is forced into the 50th Hunger Games, which has twice the usual number of players.</p>
+              <div class="film-buttons">
+                <a class="btn btn-primary btn-small" href="booking.html?film=reaping">Book now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="poster">
+              <img src="images/posters/zero-ad.jpg" alt="Film poster for Zero A.D." width="260" height="385">
+              <span class="hall-badge">Hall 2</span>
+            </div>
+            <div class="film-info">
+              <h3>Zero A.D.</h3>
+              <p class="film-meta">2026 &middot; Biblical drama &middot; 1h 55m</p>
+              <p>King Herod hunts for the newborn child he fears will take his throne, while Mary and Joseph fight to keep him safe.</p>
+              <div class="film-buttons">
+                <a class="btn btn-primary btn-small" href="booking.html?film=zero-ad">Book now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="poster">
+              <img src="images/posters/violent-night.jpg" alt="Film poster for Violent Night 2" width="250" height="396">
+              <span class="hall-badge">Hall 3</span>
+            </div>
+            <div class="film-info">
+              <h3>Violent Night 2</h3>
+              <p class="film-meta">2026 &middot; Christmas action comedy &middot; 1h 50m</p>
+              <p>Santa ends up on the naughty list himself, hides in a shopping mall and leads the staff against a crime boss.</p>
+              <div class="film-buttons">
+                <a class="btn btn-primary btn-small" href="booking.html?film=violent-night">Book now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="poster">
+              <img src="images/posters/hexed.jpg" alt="Film poster for Hexed" width="260" height="385">
+              <span class="hall-badge">Hall 4</span>
+            </div>
+            <div class="film-info">
+              <h3>Hexed</h3>
+              <p class="film-meta">2026 &middot; Animated family fantasy &middot; 1h 43m</p>
+              <p>A teenager finds out she has magic powers and is pulled into a world of witches, where she and her mother learn to understand each other.</p>
+              <div class="film-buttons">
+                <a class="btn btn-primary btn-small" href="booking.html?film=hexed">Book now</a>
+              </div>
+            </div>
+          </article>
+          <article class="film-card">
+            <div class="poster">
+              <img src="images/posters/a-few-good-men.jpg" alt="Film poster for A Few Good Men" width="260" height="385">
+              <span class="classic-badge">Iconic Re-Release</span>
+            </div>
+            <div class="film-info">
+              <h3>A Few Good Men</h3>
+              <p class="film-meta">1992 &middot; Iconic Re-Release &middot; Legal drama &middot; 2h 18m</p>
+              <p>Military lawyer Lieutenant Daniel Kaffee defends two US Marines accused of murder at Guantanamo Bay and uncovers a high-level conspiracy.</p>
+              <div class="film-buttons">
+                <a class="btn btn-primary btn-small" href="booking.html?film=a-few-good-men">Book now</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights, shaped like tickets -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Why Babylon Cinema?</h2>
+        <ul class="highlights">
+          <li><span class="highlight-number">4</span> halls with 48 red velvet seats each</li>
+          <li><span class="highlight-number">$7.50</span> one price for every ticket</li>
+          <li><span class="highlight-number">10&ndash;11</span> open 10 AM to 11 PM, every day</li>
+          <li><span class="highlight-number">2D</span> sharp digital picture and sound</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snack bar -->
+    <section class="section">
+      <div class="container two-columns">
+        <img class="rounded-image" src="images/snacks.jpg" alt="Red and white striped boxes full of fresh popcorn at a cinema snack bar" width="1200" height="800">
+        <div>
+          <h2>Snack Bar</h2>
+          <p>No film is complete without popcorn. Our snack bar opens with the cinema at 10 AM and serves fresh popcorn, nachos, hot dogs, ice cream and cold drinks.</p>
+          <p>You are welcome to take your snacks into every hall.</p>
+          <a class="btn btn-outline" href="about.html">More about us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coming soon: a letter board inside a marquee -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Coming Soon</h2>
+        <div class="marquee">
+          <div class="marquee-inner letter-board">
+            <ul class="coming-soon">
+              <li>Avengers: Doomsday <span>from 18 Dec</span></li>
+              <li>Dune: Part Three <span>from 18 Dec</span></li>
+              <li>The Angry Birds Movie 3 <span>from 23 Dec</span></li>
+              <li>Jumanji: Open World <span>from 25 Dec</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-button">
+          <a class="btn btn-outline" href="coming-soon.html">See all coming soon</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="film-strip" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>Babylon Cinema</h2>
+        <p>Four halls of the newest films in Hilla, Babil. One price for every seat: $7.50.</p>
+      </section>
+      <section>
+        <h2>Visit us</h2>
+        <address>
+          40th Street, Hilla<br>
+          Babil, Iraq<br>
+          <a href="tel:+9647811121490">07811121490</a><br>
+          <a href="mailto:info@babyloncinema.iq">info@babyloncinema.iq</a>
+        </address>
+        <p>Open every day, 10:00 AM to 11:00 PM</p>
+      </section>
+      <section>
+        <h2>Follow us</h2>
+        <ul class="social-links">
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="footer-bottom">&copy; 2026 Babylon Cinema. A student project for the Web Page Design course. Photos from Unsplash. Film posters belong to their film studios.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

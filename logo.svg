@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Babylon Cinema logo: the Ishtar Gate of Babylon with a film reel in its arch -->
+  <circle cx="60" cy="60" r="57" fill="#0b1a33" stroke="#e5b143" stroke-width="4"/>
+
+  <g fill="#1d4e9e" stroke="#e5b143" stroke-width="2" stroke-linejoin="round">
+    <!-- middle wall and its battlements -->
+    <rect x="42" y="44" width="36" height="46"/>
+    <rect x="46" y="38" width="5" height="6"/>
+    <rect x="57.5" y="38" width="5" height="6"/>
+    <rect x="69" y="38" width="5" height="6"/>
+    <!-- left tower and its battlements -->
+    <rect x="25" y="34" width="19" height="56"/>
+    <rect x="25" y="27" width="5" height="7"/>
+    <rect x="39" y="27" width="5" height="7"/>
+    <!-- right tower and its battlements -->
+    <rect x="76" y="34" width="19" height="56"/>
+    <rect x="76" y="27" width="5" height="7"/>
+    <rect x="90" y="27" width="5" height="7"/>
+  </g>
+
+  <!-- gold rosettes on the towers, like the glazed bricks of the gate -->
+  <g fill="#e5b143">
+    <circle cx="34.5" cy="47" r="3"/>
+    <circle cx="34.5" cy="62" r="3"/>
+    <circle cx="34.5" cy="77" r="3"/>
+    <circle cx="85.5" cy="47" r="3"/>
+    <circle cx="85.5" cy="62" r="3"/>
+    <circle cx="85.5" cy="77" r="3"/>
+  </g>
+
+  <!-- the arched doorway -->
+  <path d="M49 90 V66 A11 11 0 0 1 71 66 V90 Z" fill="#0b1a33" stroke="#e5b143" stroke-width="2"/>
+
+  <!-- film reel inside the arch -->
+  <circle cx="60" cy="74" r="8" fill="#e5b143"/>
+  <g fill="#0b1a33">
+    <circle cx="60" cy="74" r="1.6"/>
+    <circle cx="60" cy="69.2" r="1.9"/>
+    <circle cx="64.6" cy="72.5" r="1.9"/>
+    <circle cx="62.8" cy="77.9" r="1.9"/>
+    <circle cx="57.2" cy="77.9" r="1.9"/>
+    <circle cx="55.4" cy="72.5" r="1.9"/>
+  </g>
+
+  <!-- ground line -->
+  <rect x="19" y="90" width="82" height="3" rx="1.5" fill="#e5b143"/>
+</svg>

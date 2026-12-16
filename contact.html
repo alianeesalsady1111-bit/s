@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Babylon Cinema on 40th Street, Hilla, Babil: send us a message, call us or visit us.">
+  <title>Babylon Cinema | Contact</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Babylon Cinema logo: the Ishtar Gate with a film reel in its arch" width="48" height="48">
+        Babylon Cinema
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coming-soon.html">Coming Soon</a></li>
+          <li><a href="booking.html">Book Tickets</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Banner at the top of the page -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>Questions about films, bookings or group visits? Send us a message or give us a call.</p>
+      </div>
+    </section>
+
+    <div class="film-strip" aria-hidden="true"></div>
+
+    <section class="section">
+      <div class="container contact-layout">
+
+        <!-- Contact form. "novalidate" turns off the browser's own pop-ups, because js/main.js checks the fields. -->
+        <div class="panel">
+          <h2>Send us a message</h2>
+          <form id="contact-form" action="#" method="post" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <span id="name-error" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <span id="email-error" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required aria-describedby="subject-error">
+              <span id="subject-error" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea>
+              <span id="message-error" class="error-message"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <p id="form-message" class="form-message" role="status"></p>
+          </form>
+        </div>
+
+        <!-- Address, phone and social media -->
+        <div>
+          <h2>Visit or call us</h2>
+          <ul class="contact-list">
+            <li>
+              <strong>Address</strong>
+              <address>40th Street, Hilla, Babil, Iraq</address>
+            </li>
+            <li>
+              <strong>Phone</strong>
+              <a href="tel:+9647811121490">07811121490</a>
+            </li>
+            <li>
+              <strong>Email</strong>
+              <a href="mailto:info@babyloncinema.iq">info@babyloncinema.iq</a>
+            </li>
+            <li>
+              <strong>Opening hours</strong>
+              Every day, 10:00 AM to 11:00 PM
+            </li>
+          </ul>
+
+          <h3>Follow us</h3>
+          <ul class="social-links">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+
+          <iframe class="map" title="Map of 40th Street, Hilla, Babil, Iraq" src="https://www.google.com/maps?q=40th+Street,+Hilla,+Babil,+Iraq&amp;output=embed" loading="lazy"></iframe>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div class="film-strip" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>Babylon Cinema</h2>
+        <p>Four halls of the newest films in Hilla, Babil. One price for every seat: $7.50.</p>
+      </section>
+      <section>
+        <h2>Visit us</h2>
+        <address>
+          40th Street, Hilla<br>
+          Babil, Iraq<br>
+          <a href="tel:+9647800000000">07811121490</a><br>
+          <a href="mailto:info@babyloncinema.iq">info@babyloncinema.iq</a>
+        </address>
+        <p>Open every day, 10:00 AM to 11:00 PM</p>
+      </section>
+      <section>
+        <h2>Follow us</h2>
+        <ul class="social-links">
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="footer-bottom">&copy; 2026 Babylon Cinema. A student project for the Web Page Design course. Photos from Unsplash. Film posters belong to their film studios.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

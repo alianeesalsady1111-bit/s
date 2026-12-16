@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "../../../../Downloads/Telegram Desktop/babylon-cinema (2)/babylon-cinema/css"
+		},
+		{
+			"path": "../../../../Downloads/Telegram Desktop/babylon-cinema (2)/babylon-cinema/images"
+		},
+		{
+			"path": "../../../../Downloads/Telegram Desktop/babylon-cinema (2)/babylon-cinema/js"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "css",
+		"liveServer.settings.port": 5501
+	}
+}

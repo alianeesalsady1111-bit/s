@@ -1,0 +1,1190 @@
+/* =========================================================
+   Babylon Cinema - main stylesheet (shared by every page)
+
+   Contents
+   1.  Font, colours and sizes (CSS variables)
+   2.  Base styles
+   3.  Layout helpers
+   4.  Buttons
+   5.  Header and navigation
+   6.  Cinema decorations: film strip and marquee lights
+   7.  Hero and page banners
+   8.  Sections
+   9.  Film cards with posters (Home and Coming Soon), ticket boxes, letter board
+   10. About page: two columns, list, table
+   11. Forms (contact and booking)
+   12. Contact page
+   13. Booking page: screen, seats and ticket
+   14. Footer
+   15. Media queries (less motion, tablet and desktop)
+
+   The page is built "mobile first": the styles at the top are
+   for phones, and the media queries at the bottom change the
+   layout for wider screens.
+   ========================================================= */
+
+
+/* ---------- 1. Font, colours and sizes ---------- */
+
+/* Loads the "Limelight" font from Google Fonts: lettering in the style of 1930s cinemas. */
+@import url("https://fonts.googleapis.com/css2?family=Limelight&display=swap");
+
+:root {
+  --color-bg: #0a0f1e;           /* dark cinema hall: page background */
+  --color-surface: #151d36;      /* a little lighter: cards and panels */
+  --color-velvet: #9e1b2a;       /* red velvet: seats and table headings */
+  --color-velvet-dark: #5c0a14;
+  --color-velvet-light: #c42a3a;
+  --color-lapis: #1d4e9e;        /* lapis blue of the Ishtar Gate (in the logo) */
+  --color-border: #6b84b5;       /* soft blue: borders of form fields */
+  --color-gold: #e5b143;         /* gold: headings, buttons, lights */
+  --color-gold-light: #f3d27f;
+  --color-cream: #f5eedf;        /* warm white: main text and ticket paper */
+  --color-ink: #1a1208;          /* almost black: text on gold or cream */
+  --color-muted: #c3cbe0;        /* grey-blue: less important text */
+  --color-error: #ff9b8f;
+  --color-success: #8fe3b0;
+
+  --font-display: "Limelight", Georgia, serif;
+  --font-body: "Segoe UI", Roboto, Arial, sans-serif;
+
+  --radius: 10px;
+}
+
+
+/* ---------- 2. Base styles ---------- */
+
+/* When the page jumps to a section (for example "See What's On"),
+   stop 6rem from the top so the sticky header does not cover the heading. */
+html {
+  scroll-padding-top: 6rem;
+}
+
+/* Box model: width and height include padding and border. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-cream);
+  background-color: var(--color-bg);
+}
+
+/* Flexible images: never wider than the box they are in. */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: normal;
+  line-height: 1.2;
+  color: var(--color-gold);
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.7rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--color-gold-light);
+}
+
+a:hover {
+  color: var(--color-cream);
+}
+
+/* A clear outline for people who use the keyboard. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Elements with the "hidden" attribute stay hidden. */
+[hidden] {
+  display: none !important;
+}
+
+/* "Skip to main content" link: off screen until it gets keyboard focus. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  color: var(--color-ink);
+  background-color: var(--color-gold);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+
+/* ---------- 3. Layout helpers ---------- */
+
+/* Centres the content and stops it getting wider than 1200px. */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+
+/* ---------- 4. Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid var(--color-gold);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  color: var(--color-ink);
+  background-color: var(--color-gold);
+}
+
+.btn-primary:hover {
+  color: var(--color-ink);
+  background-color: var(--color-gold-light);
+}
+
+.btn-outline {
+  color: var(--color-cream);
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  color: var(--color-ink);
+  background-color: var(--color-gold);
+}
+
+.btn-small {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+
+/* ---------- 5. Header and navigation ---------- */
+
+/* "sticky" keeps the header at the top while the page scrolls. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-bg);
+  border-bottom: 3px solid var(--color-gold);
+}
+
+/* Flexbox puts the logo on the left and the menu on the right. */
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: var(--color-gold);
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+}
+
+/* The "Menu" button, only seen on small screens. */
+.menu-toggle {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: var(--color-cream);
+  background-color: transparent;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* On phones the menu is hidden until the button adds the "open" class. */
+.main-nav {
+  display: none;
+  width: 100%;
+}
+
+.main-nav.open {
+  display: block;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.7rem 0.5rem;
+  color: var(--color-cream);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--color-gold);
+}
+
+
+/* ---------- 6. Cinema decorations ---------- */
+
+/* Film strip: a black band with sprocket holes along the top and bottom.
+   Each row of holes is a small gradient (12px light, then a gap) repeated across the page. */
+.film-strip {
+  height: 34px;
+  background-color: #000000;
+  background-image:
+    linear-gradient(90deg, rgba(245, 238, 223, 0.8) 0 12px, transparent 12px),
+    linear-gradient(90deg, rgba(245, 238, 223, 0.8) 0 12px, transparent 12px);
+  background-size: 26px 7px;
+  background-position: 0 5px, 0 22px;
+  background-repeat: repeat-x;
+}
+
+/* Marquee: a frame of light bulbs, like the sign outside an old cinema.
+   The bulbs are a dotted background ("space" spreads them evenly so none is cut in half).
+   The inner box covers the middle, so the bulbs only show around the edge. */
+.marquee {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 18px;
+  background-color: var(--color-velvet-dark);
+  background-image: radial-gradient(circle, #fff6d5 2px, var(--color-gold) 4px, transparent 5px);
+  background-size: 22px 22px;
+  background-repeat: space;
+  border-radius: 16px;
+}
+
+.marquee-inner {
+  padding: 1.5rem 1rem;
+  background-color: var(--color-bg);
+  border-radius: 6px;
+}
+
+
+/* ---------- 7. Hero and page banners ---------- */
+
+/* The photo of cinema seats has a dark blue layer on top so the text is easy to read. */
+.hero {
+  padding: 4rem 0;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(10, 15, 30, 0.45), rgba(10, 15, 30, 0.9)),
+    url("../images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-tagline {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2.1rem;
+}
+
+.hero-text {
+  max-width: 40rem;
+  margin: 2rem auto 1.75rem;
+  font-size: 1.1rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Smaller banner at the top of the About, Booking and Contact pages. */
+.page-banner {
+  padding: 3.5rem 0;
+  text-align: center;
+  background-image: linear-gradient(135deg, var(--color-lapis), var(--color-bg));
+}
+
+.page-banner p {
+  max-width: 40rem;
+  margin: 0 auto;
+  color: var(--color-cream);
+}
+
+
+/* ---------- 8. Sections ---------- */
+
+.section {
+  padding: 3rem 0;
+}
+
+/* Every other section gets a lighter background. */
+.section-alt {
+  background-color: var(--color-surface);
+}
+
+.section-title {
+  text-align: center;
+}
+
+.section-intro {
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+
+/* ---------- 9. Home page ---------- */
+
+/* Film cards: a grid with 1 column on phones (2 and 4 columns in the media queries). */
+.film-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* On phones the poster sits on the left and the text on the right (a row).
+   On bigger screens the media query stacks them (a column). */
+.film-card {
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-gold);
+  border-radius: 6px;
+  transition: transform 0.2s;
+}
+
+/* On hover the card lifts a little. */
+.film-card:hover {
+  transform: translateY(-4px);
+}
+
+/* The poster box. "position: relative" lets the badge sit on top of the picture. */
+.poster {
+  position: relative;
+  flex-shrink: 0;
+  width: 40%;
+}
+
+/* object-fit: cover fills the 2:3 box without stretching the picture. */
+.poster img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+/* "position: absolute" places the badge in the poster's top-left corner. */
+.hall-badge,
+.date-badge,
+.classic-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 999px;
+}
+
+.hall-badge {
+  color: var(--color-ink);
+  background-color: var(--color-gold);
+}
+
+.date-badge {
+  color: var(--color-cream);
+  background-color: var(--color-velvet);
+}
+
+.classic-badge {
+  color: var(--color-cream);
+  background-color: var(--color-lapis);
+  border: 1px solid var(--color-gold);
+}
+
+.film-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 0.9rem;
+}
+
+.film-info h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+}
+
+/* Smaller text on phones, so it fits next to the poster. */
+.film-info p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.film-info .film-meta {
+  font-size: 0.8rem;
+  color: var(--color-gold-light);
+}
+
+/* margin-top: auto pushes the buttons to the bottom of the card. */
+.film-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+/* A centred button under a section */
+.section-button {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* Gold boxes shaped like cinema tickets.
+   The two round "notches" are circles in the section's colour at the left and right edges. */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  padding: 1.25rem 1.25rem;
+  text-align: center;
+  color: var(--color-ink);
+  background-image:
+    radial-gradient(circle at left center, var(--color-surface) 10px, transparent 11px),
+    radial-gradient(circle at right center, var(--color-surface) 10px, transparent 11px);
+  background-color: var(--color-gold);
+  border-radius: 6px;
+}
+
+.highlight-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-velvet-dark);
+}
+
+/* Pictures with rounded corners (snack bar and About page) */
+.rounded-image {
+  border-radius: var(--radius);
+}
+
+/* Coming soon: a white letter board inside a marquee, like the signs outside old cinemas. */
+.letter-board {
+  background-color: var(--color-cream);
+}
+
+.coming-soon {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coming-soon li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0.25rem;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  border-bottom: 2px solid #c9bfa8;
+}
+
+.coming-soon li:last-child {
+  border-bottom: none;
+}
+
+.coming-soon span {
+  color: var(--color-velvet);
+}
+
+
+/* ---------- 10. About page ---------- */
+
+/* Picture and text side by side on desktop (also used for the snack bar on the home page). */
+.two-columns {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* A list with gold stars instead of normal bullet points. */
+.star-list {
+  padding: 0;
+  list-style: none;
+}
+
+.star-list li {
+  position: relative;
+  margin-bottom: 0.6rem;
+  padding-left: 1.75rem;
+}
+
+.star-list li::before {
+  content: "\2726";
+  position: absolute;
+  left: 0;
+  color: var(--color-gold);
+}
+
+/* The wrapper lets the table scroll sideways if a screen is too narrow. */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table caption {
+  margin-bottom: 0.75rem;
+  text-align: left;
+  color: var(--color-muted);
+}
+
+.info-table th,
+.info-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(195, 203, 224, 0.25);
+}
+
+.info-table thead th {
+  color: #ffffff;
+  background-color: var(--color-velvet);
+}
+
+.info-table tbody tr:nth-child(even) {
+  background-color: var(--color-surface);
+}
+
+
+/* ---------- 11. Forms (contact and booking) ---------- */
+
+.panel {
+  padding: 1.25rem;
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--color-cream);
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+}
+
+textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+/* JavaScript adds the "invalid" class to fields with a mistake. */
+input.invalid,
+textarea.invalid {
+  border-color: var(--color-error);
+}
+
+.error-message {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--color-error);
+}
+
+.form-message {
+  font-weight: bold;
+}
+
+.form-message.success {
+  color: var(--color-success);
+}
+
+.form-message.error {
+  color: var(--color-error);
+}
+
+
+/* ---------- 12. Contact page ---------- */
+
+.contact-layout {
+  display: grid;
+  align-items: start;
+  gap: 2rem;
+}
+
+.contact-list {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  margin-bottom: 0.9rem;
+}
+
+.contact-list strong {
+  display: block;
+  color: var(--color-gold);
+}
+
+address {
+  font-style: normal;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 280px;
+  margin-top: 1.5rem;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius);
+}
+
+/* Social media buttons (used on the contact page and in the footer) */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-links a {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--color-cream);
+  border: 2px solid var(--color-gold);
+  border-radius: 999px;
+}
+
+.social-links a:hover {
+  color: var(--color-ink);
+  background-color: var(--color-gold);
+}
+
+
+/* ---------- 13. Booking page ---------- */
+
+.booking-layout {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.booking-layout h2 {
+  font-size: 1.35rem;
+}
+
+/* Step 1: the poster of the chosen film next to the two drop-down lists. */
+.film-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.film-choice img {
+  flex-shrink: 0;
+  width: 100px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 2px solid var(--color-gold);
+  border-radius: 4px;
+}
+
+.film-choice-fields {
+  flex-grow: 1;
+}
+
+/* The cinema screen. perspective + rotateX tilt it, as if you look up at it. */
+.screen {
+  max-width: 22rem;
+  margin: 1.25rem auto 2rem;
+  padding: 0.35rem 0;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  background-image: linear-gradient(#ffffff, #cfd8ee);
+  border-radius: 4px;
+  transform: perspective(300px) rotateX(-25deg);
+}
+
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.row-label {
+  width: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* One red velvet seat. JavaScript creates these buttons.
+   The dark inset shadow at the bottom looks like the seat cushion. */
+.seat {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: var(--color-cream);
+  background-color: var(--color-velvet);
+  border: 2px solid var(--color-velvet-light);
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+/* The 4th seat in each row gets space on its right: the aisle. */
+.seat:nth-of-type(4) {
+  margin-right: 14px;
+}
+
+.seat:hover {
+  border-color: var(--color-gold);
+}
+
+.seat.selected {
+  color: var(--color-ink);
+  background-color: var(--color-gold);
+  border-color: var(--color-gold-light);
+}
+
+.seat.taken {
+  color: #8a93a8;
+  background-color: #3a4256;
+  border-color: #3a4256;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Colour key under the seats */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  font-size: 0.9rem;
+  list-style: none;
+  color: var(--color-muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend .seat {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  cursor: default;
+}
+
+/* Booking summary: labels on the left, values on the right. */
+.summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1rem;
+  margin: 1rem 0 1.25rem;
+  padding: 1rem;
+  text-align: left;
+  background-color: var(--color-bg);
+  border-radius: 8px;
+}
+
+.summary dt {
+  color: var(--color-muted);
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.summary .total {
+  font-size: 1.2rem;
+  color: var(--color-gold);
+}
+
+/* The ticket that appears after booking: cream "paper" with a gold tear-off stub.
+   The two round notches are circles in the page colour, half outside the ticket. */
+.ticket {
+  position: relative;
+  display: grid;
+  max-width: 42rem;
+  margin: 2.5rem auto 0;
+  color: var(--color-ink);
+  background-color: var(--color-cream);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  background-color: var(--color-bg);
+  border-radius: 50%;
+}
+
+.ticket::before {
+  left: -14px;
+}
+
+.ticket::after {
+  right: -14px;
+}
+
+.ticket-main {
+  padding: 1.5rem 2rem;
+}
+
+.ticket-brand {
+  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-velvet);
+}
+
+.ticket h2 {
+  color: var(--color-velvet-dark);
+}
+
+.ticket .summary {
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+.ticket .summary dt {
+  color: #5b4d3c;
+}
+
+.ticket .summary .total {
+  color: var(--color-velvet);
+}
+
+/* The dashed line is where you would tear the stub off. */
+.ticket-stub {
+  padding: 1.5rem;
+  text-align: center;
+  background-color: var(--color-gold);
+  border-top: 3px dashed var(--color-ink);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.ticket-stub p {
+  margin-bottom: 0.5rem;
+}
+
+.ticket-code {
+  font-family: "Courier New", monospace;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+.ticket-note {
+  font-size: 0.85rem;
+}
+
+.text-button {
+  display: block;
+  margin: 1.5rem auto 0;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+
+/* ---------- 14. Footer ---------- */
+
+.site-footer {
+  padding-top: 2.5rem;
+  color: var(--color-muted);
+  background-color: #05080f;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.site-footer h2 {
+  font-size: 1.2rem;
+}
+
+.footer-bottom {
+  margin: 2rem 0 0;
+  padding: 1rem;
+  font-size: 0.85rem;
+  text-align: center;
+  border-top: 1px solid rgba(195, 203, 224, 0.2);
+}
+
+
+/* ---------- 15. Media queries ---------- */
+
+/* People who ask their device for less motion: no hover movement. */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .film-card {
+    transition: none;
+  }
+}
+
+/* Tablets: screens 600px wide and wider */
+@media (min-width: 600px) {
+  .brand {
+    font-size: 1.3rem;
+  }
+
+  .hero-tagline {
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+  }
+
+  .brand img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .film-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Poster on top, text underneath */
+  .film-card {
+    flex-direction: column;
+  }
+
+  .poster {
+    width: auto;
+  }
+
+  .film-info h3 {
+    font-size: 1.15rem;
+  }
+
+  .film-info p {
+    font-size: 1rem;
+  }
+
+  .film-info .film-meta {
+    font-size: 0.85rem;
+  }
+
+  .film-choice img {
+    width: 130px;
+  }
+
+  .highlights {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Bigger seats now that there is more room */
+  .seat-row {
+    gap: 7px;
+  }
+
+  .seat {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+  }
+
+  .seat:nth-of-type(4) {
+    margin-right: 22px;
+  }
+
+  /* The ticket and its stub sit side by side. */
+  .ticket {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .ticket-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-top: none;
+    border-left: 3px dashed var(--color-ink);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+}
+
+/* Desktops: screens 900px wide and wider */
+@media (min-width: 900px) {
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  .hero {
+    padding: 6rem 0;
+  }
+
+  .hero h1 {
+    font-size: 3.4rem;
+  }
+
+  /* The menu is always visible, so the button is not needed. */
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-nav {
+    display: block;
+    width: auto;
+  }
+
+  .main-nav ul {
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .main-nav a {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  .main-nav a[aria-current="page"] {
+    border-bottom-color: var(--color-gold);
+  }
+
+  .film-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-layout,
+  .booking-layout {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 2fr 1.5fr 1.5fr;
+  }
+}
